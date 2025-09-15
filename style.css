@@ -1,0 +1,135 @@
+@import url("https://fonts.googleapis.com/css?family=Montserrat:300,800|Merriweather:300i");
+*,
+*:before,
+*:after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  position: relative;
+  font-family: Montserrat;
+  color: white;
+  transition: all 0.35s;
+}
+
+body {
+  text-align: center;
+  min-height: 100vh;
+  background: #ECEFF1;
+}
+
+.wrapper .card {
+  display: inline-block;
+  vertical-align: middle;
+  box-shadow: 0 0 30px -5px rgba(0, 0, 0, 0.4);
+  padding: 25px;
+  overflow: hidden;
+}
+.wrapper .card:before, .wrapper .card:after {
+  content: "";
+  width: 100%;
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+}
+.wrapper .card:before {
+  height: calc(100% + 30px);
+  background-size: cover;
+}
+.wrapper .card:after {
+  height: 100%;
+  background: rgba(0, 0, 0, 0.1);
+  box-shadow: inset 0 -80px 90px -15px rgba(0, 0, 0, 0.75);
+}
+.wrapper .card .card__body {
+  top: 100%;
+  z-index: 2;
+}
+.wrapper .card .card__body p:first-of-type {
+  font-weight: 800;
+  font-size: 20px;
+  margin-bottom: 10px;
+  transform: translateY(-100%);
+}
+.wrapper .card .card__body p:nth-of-type(2) {
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.3;
+  font-style: italic;
+  font-family: Merriweather;
+  margin-bottom: 18px;
+  opacity: 0;
+  transition: all 0.4s ease-in;
+}
+.wrapper .card .card__body button {
+  font-weight: 300;
+  border: 0;
+  font-size: 12px;
+  background: #005aff;
+  padding: 10px 40px 12px;
+  cursor: pointer;
+}
+.wrapper .card .card__body button:hover {
+  box-shadow: 0 0 0 2px #8fe9ff;
+}
+.wrapper .card:hover:after {
+  background: rgba(0, 0, 0, 0.5);
+}
+.wrapper .card:hover:before {
+  top: -30px;
+}
+.wrapper .card:hover .card__body {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.wrapper .card:hover .card__body p:first-of-type {
+  transform: translateY(0%);
+}
+.wrapper .card:hover .card__body p:nth-of-type(2) {
+  opacity: 1;
+}
+.wrapper .card:nth-of-type(1):before {
+  background-image: url(https://img.freepik.com/free-photo/eiffel-tower-paris-with-gorgeous-colors-autumn_268835-828.jpg?t=st=1744035330~exp=1744038930~hmac=22048627b9c75fadbc0e8e47d3a54e370dc1fa63181334700454f4abaebb74fd&w=740);
+}
+.wrapper .card:nth-of-type(2):before {
+  background-image: url(https://img.freepik.com/free-photo/vertical-shot-famous-colosseum-rome-italy-sunset_181624-52589.jpg?t=st=1744035358~exp=1744038958~hmac=217c3a82177b79b36fea84febfdc0afc33d4cfed7efde1c0f3bd97e15e1d836f&w=740);
+}
+.wrapper .card:nth-of-type(3):before {
+  background-image: url(https://img.freepik.com/free-photo/typographic-optical-illusions-istanbul_23-2150921916.jpg?t=st=1744035431~exp=1744039031~hmac=5914d72cc99e152b1b9af7cb767459772f97ac900b960031d470bce2f6297a90&w=740);
+}
+.wrapper .card:nth-of-type(4):before {
+  background-image: url(https://img.freepik.com/free-photo/grand-canal-venice-italy_400718-41.jpg?t=st=1744035474~exp=1744039074~hmac=45fcba0e5dcdb6e8735019d74762ae323315773662a082162491f59c5e445bb5&w=740);
+}
+
+@media screen and (min-width: 1100px) {
+  .wrapper {
+    top: 50vh;
+    transform: translateY(-50%);
+  }
+  .wrapper .card {
+    width: 250px;
+    height: 350px;
+  }
+  .wrapper .card:not(:first-of-type) {
+    margin-left: 20px;
+  }
+}
+@media screen and (max-width: 1100px) {
+  .wrapper {
+    padding: 20px;
+  }
+  .wrapper .card {
+    width: calc(50% - 20px);
+    margin-bottom: 20px;
+    height: 250px;
+  }
+  .wrapper .card:nth-of-type(2n) {
+    margin-left: 20px;
+  }
+}
+@media screen and (max-width: 400px) {
+  .wrapper .card {
+    width: 100%;
+    margin-left: 0 !important;
+  }
+}
